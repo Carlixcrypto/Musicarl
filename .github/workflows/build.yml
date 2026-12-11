@@ -10,12 +10,13 @@ jobs:
       with:
         java-version: '17'
         distribution: 'temurin'
-    - name: Build with Gradle
-      working-directory: Musicarl
-      run: chmod +x gradlew || true
+    - name: Setup Android SDK
+      uses: android-actions/setup-android@v3
+    - name: Setup Gradle
+      uses: gradle/actions/setup-gradle@v3
     - name: Build Debug APK
       working-directory: Musicarl
-      run: ./gradlew assembleDebug || gradle assembleDebug
+      run: gradle assembleDebug --stacktrace
     - name: Upload APK
       uses: actions/upload-artifact@v4
       with:
